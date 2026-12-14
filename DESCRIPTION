@@ -26,6 +26,7 @@ Imports:
     rlang,
     Rdpack,
     rpart,
+    rpart.plot,
     sandwich
 Remotes:
     livioivil/flipscores

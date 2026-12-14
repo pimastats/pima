@@ -3,25 +3,42 @@
 #' This function builds a classification tree based on raw or adjusted p-values using the results of a regression model.
 #'
 #' @param res An object of class `pima`, as returned by [pima()]. Other objects (lists of models, `pima.multi` objects, specification tables) are not supported.
-#' @param p.values A char string indicating which type of p-values to use. Options are `"raw"` or `"adjusted"` (default). When `"raw"`, the function uses the p-values from the `summary_table`.
+#'   With more responses or tested coefficients, `response` and `coefficient`
+#'   are predictors of the tree as the specification choices.
+#' @param formula one-sided formula with the predictors of the tree, among
+#'   `response`, `coefficient` and the specification choices (the columns
+#'   `attr(spec_table(res), "spec_vars")`). The default `~ .` uses all of
+#'   them; e.g. `~ . - family` drops one, `~ Z1 + Z2` keeps only the ones
+#'   listed.
+#' @param p.adjusted Logical. `TRUE` uses the adjusted p-values (`"p.adj"`)
+#'   and `FALSE` the unadjusted ones (`"p"`); `NULL` (default) uses the
+#'   adjusted ones when [pima()] applied a correction and the unadjusted ones
+#'   otherwise. Same rules as [spec_curve()].
 #' @param method used in [rpart::rpart()]: if `method="class"` it will classify significant p-values at level `alpha`
 #' @param alpha used only when `method="class"`
 #' @param control control options passed to [rpart::rpart.control()].
 #' If `NULL`, `rpart.control(minsplit = 3)` is used.
+#' @param p.sign.label labels of the two classes when `method = "class"`: a
+#'   character vector with names `"ns"` (p-value above `alpha`) and `"sig"`
+#'   (p-value at or below `alpha`), in any order, e.g.
+#'   `c(ns = "not significant", sig = "significant")`. If `NULL` (default),
+#'   `"> alpha"` and `"<= alpha"` (e.g. `"> 0.05"` and `"<= 0.05"`).
 #' @param ... additional arguments passed to [rpart::rpart()].
 #' @return Invisibly returns the fitted `rpart` object.
 #'
 #' @examples
 #' # Example usage (assuming `res` is a pre-computed result object)
-#' # pima_tree(res, p.values = "raw")
+#' # pima_tree(res, p.adjusted = FALSE)
 #' @family PIMA inference
 #' @export
 pima_tree <- function(
   res,
-  p.values = "adjusted",
+  formula = ~ .,
+  p.adjusted = NULL,
   method = "class",
   alpha = 0.05,
   control = NULL,
+  p.sign.label = NULL,
   ...
 ) {
   if (!inherits(res, "pima")) {
@@ -30,36 +47,60 @@ pima_tree <- function(
   if (is.null(control)) {
     control <- rpart::rpart.control(minsplit = 3)
   }
-
-  # Extract data
-  # data_ori <- res$mods[[1]]$data
-  # cmb <- names(res$mods)  # in altri modi: unique(res$summary_table$Model) ??
-  # n_spec <- length(cmb)
-
-  # Legend of specifications
-  p.values = match.arg(arg = p.values, c("adjusted", "raw"))
-  if (p.values == "adjusted") {
-    res$summary_table$p <- res$summary_table$p.adj
+  if (!inherits(formula, "formula") || length(formula) != 2L) {
+    stop("`formula` must be a one-sided formula, e.g. `~ .`.", call. = FALSE)
   }
+
+  data <- spec_table(res)
+  pv <- .pick_p(data, p.adjusted = p.adjusted)
+
   if (method == "class") {
-    res$summary_table$p = res$summary_table$p <= alpha
+    # both levels even when all the p-values are on the same side of alpha
+    if(is.null(p.sign.label)){
+      p.sign.label <- c(ns = sprintf("> %s", alpha), sig = sprintf("<= %s", alpha))
+    }
+    # labels matched by name, not by position
+    if (length(p.sign.label) != 2L || !setequal(names(p.sign.label), c("ns", "sig"))) {
+      stop("`p.sign.label` must be a vector with names \"ns\" and \"sig\", ",
+           "e.g. c(ns = \"not significant\", sig = \"significant\").", call. = FALSE)
+    }
+    data[[pv]] <- factor(data[[pv]] <= alpha, levels = c(FALSE, TRUE),
+                         labels = p.sign.label[c("ns", "sig")])
   }
-  temp = res$summary_table[, c("model", "coefficient", "p")]
+  
+  # no splitting yet: response and tested coefficient are predictors too
+  vars <- c("response", "coefficient", attributes(data)$spec_vars)
+  data <- data[, c(pv, vars), drop = FALSE]
 
-  temp$coefficient = factor(temp$coefficient)
-  comb_wide <- merge(res$info, temp, by = "model")
+  miss <- setdiff(all.vars(formula), c(".", vars))
+  if (length(miss)) {
+    stop(sprintf("`formula` variables are not available: %s (available: %s).",
+                 paste(miss, collapse = ", "), paste(vars, collapse = ", ")),
+         call. = FALSE)
+  }
 
-  comb_wide$formula = comb_wide$model = NULL
+  pred <- attr(stats::terms(formula, data = data[vars]), "term.labels")
+  tree_formula <- stats::reformulate(pred, response = pv)
+  
   tree_model <- rpart::rpart(
-    p ~ .,
-    data = comb_wide,
+    tree_formula,
+    data = data,
     method = method,
     control = control,
     ...
   )
+
   rpart::printcp(tree_model)
 
-  plot(tree_model)
-  text(tree_model, use.n = TRUE)
+  rpart.plot::rpart.plot(
+    tree_model,
+    type = 2,
+    extra = "auto",
+    fallen.leaves = TRUE,
+    box.palette = "GnBu",
+    shadow.col = "gray",
+    tweak = 1.1,
+    main = ""
+  )
   invisible(tree_model)
 }

@@ -690,7 +690,7 @@ With `method = "anova"`, the response is the p-value itself.
 ```{r pima-tree}
 pima_tree(
   multi_res,
-  p.values = "raw",
+  p.adjusted = FALSE,
   method = "anova"
 )
 ```
