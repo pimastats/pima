@@ -681,7 +681,7 @@ summary(hurricane_res, digits = 3)
 ```
 
 The branches declared in
-[`multiverse::branch()`](https://mucollective.github.io/multiverse/reference/branch.html)
+[`multiverse::branch()`](https://rdrr.io/pkg/multiverse/man/branch.html)
 are stored as metadata and can be used for grouping and specification
 curves.
 
@@ -947,12 +947,12 @@ With `method = "anova"`, the response is the p-value itself.
 
 pima_tree(
   multi_res,
-  p.values = "raw",
+  p.adjusted = FALSE,
   method = "anova"
 )
 #> 
 #> Regression tree:
-#> rpart::rpart(formula = p ~ ., data = comb_wide, method = method, 
+#> rpart::rpart(formula = tree_formula, data = data, method = method, 
 #>     control = control)
 #> 
 #> Variables actually used in tree construction:
