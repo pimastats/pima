@@ -64,8 +64,9 @@ pima(
 
   direction of the tests: `0` (two-sided, default), a positive value
   (greater) or a negative value (less). With `engine = "flipscores"` it
-  is used for the adjusted p-values (passed to `p.adjust()`); with
-  `engine = "multcomp"` for all the p-values.
+  is used for the adjusted p-values (passed to
+  [`p.adjust()`](https://livioivil.github.io/flipscores/reference/jfs-methods.html));
+  with `engine = "multcomp"` for all the p-values.
 
 - extra:
 

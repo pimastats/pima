@@ -147,15 +147,15 @@ regressions.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">manual_res</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          model coefficient   response estimate   score     se     z  pcor     p</span></span>
-<span><span class="co">#&gt; 1      compact       npreg diabetes01    0.168 159.150 31.103 5.117 0.226 0.001</span></span>
-<span><span class="co">#&gt; 2         full       npreg diabetes01    0.114  64.253 23.866 2.692 0.119 0.014</span></span>
-<span><span class="co">#&gt; 3 glucose_only       npreg diabetes01    0.151 152.211 31.762 4.792 0.208 0.001</span></span>
-<span><span class="co">#&gt; 4     sqrt_bmi       npreg diabetes01    0.113  64.283 23.988 2.680 0.119 0.014</span></span>
+<span><span class="co">#&gt; 1         full       npreg diabetes01    0.114  64.253 23.866 2.692 0.119 0.014</span></span>
+<span><span class="co">#&gt; 2      compact       npreg diabetes01    0.168 159.150 31.103 5.117 0.226 0.001</span></span>
+<span><span class="co">#&gt; 3     sqrt_bmi       npreg diabetes01    0.113  64.283 23.988 2.680 0.119 0.014</span></span>
+<span><span class="co">#&gt; 4 glucose_only       npreg diabetes01    0.151 152.211 31.762 4.792 0.208 0.001</span></span>
 <span><span class="co">#&gt;   p.adj   family  link wald.p</span></span>
-<span><span class="co">#&gt; 1 0.001 binomial logit  0.000</span></span>
-<span><span class="co">#&gt; 2 0.014 binomial logit  0.008</span></span>
-<span><span class="co">#&gt; 3 0.001 binomial logit  0.000</span></span>
-<span><span class="co">#&gt; 4 0.014 binomial logit  0.008</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 0.014 binomial logit  0.008</span></span>
+<span><span class="co">#&gt; 2 0.001 binomial logit  0.000</span></span>
+<span><span class="co">#&gt; 3 0.014 binomial logit  0.008</span></span>
+<span><span class="co">#&gt; 4 0.001 binomial logit  0.000</span></span></code></pre></div>
 <p>The main arguments are:</p>
 <ul>
 <li>
@@ -496,20 +496,20 @@ before calling <code><a href="../reference/pima.html">pima()</a></code>.</p>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">multi_res</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;      model coefficient   response estimate   score     se     z  pcor     p</span></span>
-<span><span class="co">#&gt; 1   model1       npreg diabetes01    0.159 209.506 35.961 5.826 0.253 0.001</span></span>
-<span><span class="co">#&gt; 2  model10       npreg diabetes01    0.056  42.387 27.485 1.542 0.067 0.149</span></span>
-<span><span class="co">#&gt; 3 model100       npreg diabetes01    0.043  50.964 34.045 1.497 0.098 0.146</span></span>
-<span><span class="co">#&gt; 4 model101       npreg diabetes01    0.068  73.101 31.958 2.287 0.149 0.041</span></span>
-<span><span class="co">#&gt; 5 model102       npreg diabetes01    0.067  72.481 31.978 2.267 0.148 0.041</span></span>
-<span><span class="co">#&gt; 6 model103       npreg diabetes01    0.061  69.035 33.177 2.081 0.137 0.052</span></span>
-<span><span class="co">#&gt;   p.adj        subset fit_spec    y.fun   family   link wald.p</span></span>
-<span><span class="co">#&gt; 1 0.001           all    logit identity binomial  logit  0.000</span></span>
-<span><span class="co">#&gt; 2 0.300           all    logit identity binomial  logit  0.124</span></span>
-<span><span class="co">#&gt; 3 0.300 high_pressure   probit identity binomial probit  0.144</span></span>
-<span><span class="co">#&gt; 4 0.200 high_pressure   probit identity binomial probit  0.031</span></span>
-<span><span class="co">#&gt; 5 0.200 high_pressure   probit identity binomial probit  0.033</span></span>
-<span><span class="co">#&gt; 6 0.200 high_pressure   probit identity binomial probit  0.046</span></span></code></pre></div>
+<span><span class="co">#&gt;    model coefficient   response estimate   score     se     z  pcor     p p.adj</span></span>
+<span><span class="co">#&gt; 1 model1       npreg diabetes01    0.159 209.506 35.961 5.826 0.253 0.001 0.001</span></span>
+<span><span class="co">#&gt; 2 model2       npreg diabetes01    0.151 152.211 31.762 4.792 0.208 0.001 0.001</span></span>
+<span><span class="co">#&gt; 3 model3       npreg diabetes01    0.151 151.683 31.840 4.764 0.206 0.001 0.001</span></span>
+<span><span class="co">#&gt; 4 model4       npreg diabetes01    0.176 210.308 34.889 6.028 0.265 0.001 0.001</span></span>
+<span><span class="co">#&gt; 5 model5       npreg diabetes01    0.168 159.150 31.103 5.117 0.226 0.001 0.001</span></span>
+<span><span class="co">#&gt; 6 model6       npreg diabetes01    0.167 158.951 31.156 5.102 0.225 0.001 0.001</span></span>
+<span><span class="co">#&gt;   subset fit_spec    y.fun   family  link wald.p</span></span>
+<span><span class="co">#&gt; 1    all    logit identity binomial logit      0</span></span>
+<span><span class="co">#&gt; 2    all    logit identity binomial logit      0</span></span>
+<span><span class="co">#&gt; 3    all    logit identity binomial logit      0</span></span>
+<span><span class="co">#&gt; 4    all    logit identity binomial logit      0</span></span>
+<span><span class="co">#&gt; 5    all    logit identity binomial logit      0</span></span>
+<span><span class="co">#&gt; 6    all    logit identity binomial logit      0</span></span></code></pre></div>
 <p>The metadata from <code><a href="../reference/create_multi.html">create_multi()</a></code> is carried into the
 <code>pima</code> result. For a large grid, the scatter plot is useful
 as an overview.</p>
@@ -723,7 +723,7 @@ as metadata and can be used for grouping and specification curves.</p>
 <p><code><a href="../reference/pima.html">pima()</a></code> applies multiplicity adjustment during the main
 call when <code>method = "maxT"</code> or <code>method = "minP"</code>.
 You can also compute raw p-values first with
-<code>method = "none"</code> and then call <code>p.adjust()</code>
+<code>method = "none"</code> and then call <code><a href="https://livioivil.github.io/flipscores/reference/jfs-methods.html" class="external-link">p.adjust()</a></code>
 later.</p>
 <p>The next example uses a factor predictor, because it also lets us
 show <code><a href="https://livioivil.github.io/flipscores/reference/combine_tests.html" class="external-link">combine_contrasts()</a></code>.</p>
@@ -757,64 +757,64 @@ show <code><a href="https://livioivil.github.io/flipscores/reference/combine_tes
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">raw_factor_res</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     model coefficient response estimate  score    se      z   pcor     p</span></span>
-<span><span class="co">#&gt; 1 compact      groupB        y   -0.676 -4.563 3.207 -1.423 -0.237 0.171</span></span>
-<span><span class="co">#&gt; 2 compact      groupC        y    0.916  6.017 3.232  1.862  0.310 0.102</span></span>
-<span><span class="co">#&gt; 3 compact           x        y    0.409 12.810 7.039  1.820  0.303 0.072</span></span>
-<span><span class="co">#&gt; 4  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171</span></span>
-<span><span class="co">#&gt; 5  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106</span></span>
-<span><span class="co">#&gt; 6  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080</span></span>
+<span><span class="co">#&gt; 1  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080</span></span>
+<span><span class="co">#&gt; 2  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171</span></span>
+<span><span class="co">#&gt; 3  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106</span></span>
+<span><span class="co">#&gt; 4 poly_z1           x        y    0.252  7.308 6.101  1.198  0.205 0.244</span></span>
+<span><span class="co">#&gt; 5 poly_z1      groupB        y   -0.653 -4.277 2.929 -1.460 -0.250 0.164</span></span>
+<span><span class="co">#&gt; 6 poly_z1      groupC        y    0.559  3.382 2.788  1.213  0.208 0.197</span></span>
 <span><span class="co">#&gt;     family     link wald.p</span></span>
-<span><span class="co">#&gt; 1 gaussian identity  0.158</span></span>
-<span><span class="co">#&gt; 2 gaussian identity  0.062</span></span>
-<span><span class="co">#&gt; 3 gaussian identity  0.068</span></span>
-<span><span class="co">#&gt; 4 gaussian identity  0.167</span></span>
-<span><span class="co">#&gt; 5 gaussian identity  0.066</span></span>
-<span><span class="co">#&gt; 6 gaussian identity  0.072</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 gaussian identity  0.072</span></span>
+<span><span class="co">#&gt; 2 gaussian identity  0.167</span></span>
+<span><span class="co">#&gt; 3 gaussian identity  0.066</span></span>
+<span><span class="co">#&gt; 4 gaussian identity  0.236</span></span>
+<span><span class="co">#&gt; 5 gaussian identity  0.147</span></span>
+<span><span class="co">#&gt; 6 gaussian identity  0.230</span></span></code></pre></div>
 <p>Because <code>raw_factor_res</code> was computed with
 <code>method = "none"</code>, it contains raw p-values only. The
-re-exported <code>p.adjust()</code> function adds adjusted p-values from
+re-exported <code><a href="https://livioivil.github.io/flipscores/reference/jfs-methods.html" class="external-link">p.adjust()</a></code> function adds adjusted p-values from
 the same joint resampling distribution.</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">maxT_factor_res</span> <span class="op">&lt;-</span> <span class="fu">p.adjust</span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">maxT_factor_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://livioivil.github.io/flipscores/reference/jfs-methods.html" class="external-link">p.adjust</a></span><span class="op">(</span></span>
 <span>  <span class="va">raw_factor_res</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"maxT"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">minP_factor_res</span> <span class="op">&lt;-</span> <span class="fu">p.adjust</span><span class="op">(</span></span>
+<span><span class="va">minP_factor_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://livioivil.github.io/flipscores/reference/jfs-methods.html" class="external-link">p.adjust</a></span><span class="op">(</span></span>
 <span>  <span class="va">raw_factor_res</span>,</span>
 <span>  method <span class="op">=</span> <span class="st">"minP"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">maxT_factor_res</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     model coefficient response estimate  score    se      z   pcor     p</span></span>
-<span><span class="co">#&gt; 1 compact      groupB        y   -0.676 -4.563 3.207 -1.423 -0.237 0.171</span></span>
-<span><span class="co">#&gt; 2 compact      groupC        y    0.916  6.017 3.232  1.862  0.310 0.102</span></span>
-<span><span class="co">#&gt; 3 compact           x        y    0.409 12.810 7.039  1.820  0.303 0.072</span></span>
-<span><span class="co">#&gt; 4  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171</span></span>
-<span><span class="co">#&gt; 5  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106</span></span>
-<span><span class="co">#&gt; 6  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080</span></span>
+<span><span class="co">#&gt; 1  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080</span></span>
+<span><span class="co">#&gt; 2  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171</span></span>
+<span><span class="co">#&gt; 3  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106</span></span>
+<span><span class="co">#&gt; 4 poly_z1           x        y    0.252  7.308 6.101  1.198  0.205 0.244</span></span>
+<span><span class="co">#&gt; 5 poly_z1      groupB        y   -0.653 -4.277 2.929 -1.460 -0.250 0.164</span></span>
+<span><span class="co">#&gt; 6 poly_z1      groupC        y    0.559  3.382 2.788  1.213  0.208 0.197</span></span>
 <span><span class="co">#&gt;     family     link wald.p p.adj</span></span>
-<span><span class="co">#&gt; 1 gaussian identity  0.158   0.3</span></span>
-<span><span class="co">#&gt; 2 gaussian identity  0.062   0.4</span></span>
-<span><span class="co">#&gt; 3 gaussian identity  0.068   0.3</span></span>
-<span><span class="co">#&gt; 4 gaussian identity  0.167   0.4</span></span>
-<span><span class="co">#&gt; 5 gaussian identity  0.066   0.4</span></span>
-<span><span class="co">#&gt; 6 gaussian identity  0.072   0.4</span></span>
+<span><span class="co">#&gt; 1 gaussian identity  0.072   0.3</span></span>
+<span><span class="co">#&gt; 2 gaussian identity  0.167   0.4</span></span>
+<span><span class="co">#&gt; 3 gaussian identity  0.066   0.3</span></span>
+<span><span class="co">#&gt; 4 gaussian identity  0.236   0.4</span></span>
+<span><span class="co">#&gt; 5 gaussian identity  0.147   0.4</span></span>
+<span><span class="co">#&gt; 6 gaussian identity  0.230   0.4</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">minP_factor_res</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     model coefficient response estimate  score    se      z   pcor     p</span></span>
-<span><span class="co">#&gt; 1 compact      groupB        y   -0.676 -4.563 3.207 -1.423 -0.237 0.171</span></span>
-<span><span class="co">#&gt; 2 compact      groupC        y    0.916  6.017 3.232  1.862  0.310 0.102</span></span>
-<span><span class="co">#&gt; 3 compact           x        y    0.409 12.810 7.039  1.820  0.303 0.072</span></span>
-<span><span class="co">#&gt; 4  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171</span></span>
-<span><span class="co">#&gt; 5  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106</span></span>
-<span><span class="co">#&gt; 6  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080</span></span>
+<span><span class="co">#&gt; 1  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080</span></span>
+<span><span class="co">#&gt; 2  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171</span></span>
+<span><span class="co">#&gt; 3  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106</span></span>
+<span><span class="co">#&gt; 4 poly_z1           x        y    0.252  7.308 6.101  1.198  0.205 0.244</span></span>
+<span><span class="co">#&gt; 5 poly_z1      groupB        y   -0.653 -4.277 2.929 -1.460 -0.250 0.164</span></span>
+<span><span class="co">#&gt; 6 poly_z1      groupC        y    0.559  3.382 2.788  1.213  0.208 0.197</span></span>
 <span><span class="co">#&gt;     family     link wald.p p.adj</span></span>
-<span><span class="co">#&gt; 1 gaussian identity  0.158   0.4</span></span>
-<span><span class="co">#&gt; 2 gaussian identity  0.062   0.5</span></span>
-<span><span class="co">#&gt; 3 gaussian identity  0.068   0.4</span></span>
-<span><span class="co">#&gt; 4 gaussian identity  0.167   0.5</span></span>
-<span><span class="co">#&gt; 5 gaussian identity  0.066   0.5</span></span>
-<span><span class="co">#&gt; 6 gaussian identity  0.072   0.5</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 gaussian identity  0.072   0.4</span></span>
+<span><span class="co">#&gt; 2 gaussian identity  0.167   0.5</span></span>
+<span><span class="co">#&gt; 3 gaussian identity  0.066   0.4</span></span>
+<span><span class="co">#&gt; 4 gaussian identity  0.236   0.5</span></span>
+<span><span class="co">#&gt; 5 gaussian identity  0.147   0.5</span></span>
+<span><span class="co">#&gt; 6 gaussian identity  0.230   0.5</span></span></code></pre></div>
 <p><code><a href="https://livioivil.github.io/flipscores/reference/combine_tests.html" class="external-link">combine_tests()</a></code> answers global questions by combining
 test statistics. With no <code>by</code> argument, it asks whether at
 least one tested effect is present anywhere in the multiverse. With
@@ -830,18 +830,18 @@ the same question within each model or coefficient.</p>
 <span>  by <span class="op">=</span> <span class="st">"model"</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;     model coefficient stat ntests     S     p</span></span>
-<span><span class="co">#&gt; 1 compact        many maxT      3 1.835 0.221</span></span>
-<span><span class="co">#&gt; 2  linear        many maxT      3 1.460 0.355</span></span>
-<span><span class="co">#&gt; 3 poly_z1        many maxT      3 1.862 0.210</span></span>
+<span><span class="co">#&gt; 1  linear        many maxT      3 1.835 0.221</span></span>
+<span><span class="co">#&gt; 2 poly_z1        many maxT      3 1.460 0.355</span></span>
+<span><span class="co">#&gt; 3 compact        many maxT      3 1.862 0.210</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="https://livioivil.github.io/flipscores/reference/combine_tests.html" class="external-link">combine_tests</a></span><span class="op">(</span></span>
 <span>  <span class="va">maxT_factor_res</span>,</span>
 <span>  by <span class="op">=</span> <span class="st">"coefficient"</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    model coefficient stat ntests     S     p</span></span>
-<span><span class="co">#&gt; 1 groupB      groupB maxT      3 1.820 0.108</span></span>
-<span><span class="co">#&gt; 2 groupC      groupC maxT      3 1.460 0.209</span></span>
-<span><span class="co">#&gt; 3      x           x maxT      3 1.862 0.128</span></span></code></pre></div>
+<span><span class="co">#&gt; 1      x           x maxT      3 1.820 0.108</span></span>
+<span><span class="co">#&gt; 2 groupB      groupB maxT      3 1.460 0.209</span></span>
+<span><span class="co">#&gt; 3 groupC      groupC maxT      3 1.862 0.128</span></span></code></pre></div>
 <p>You can also define custom groups with <code>by_list</code>. The list
 elements can contain test positions, or column names from
 <code>Tspace</code>, when you want groups that do not correspond to a
@@ -857,8 +857,8 @@ single metadata column.</p>
 <span>  by_list <span class="op">=</span> <span class="va">custom_groups</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          model coefficient stat ntests     S     p</span></span>
-<span><span class="co">#&gt; 1      focal_x           x maxT      3 1.862 0.128</span></span>
-<span><span class="co">#&gt; 2 factor_group        many maxT      6 1.820 0.202</span></span></code></pre></div>
+<span><span class="co">#&gt; 1      focal_x           x maxT      3 1.820 0.108</span></span>
+<span><span class="co">#&gt; 2 factor_group        many maxT      6 1.862 0.199</span></span></code></pre></div>
 <p><code><a href="https://livioivil.github.io/flipscores/reference/combine_tests.html" class="external-link">combine_contrasts()</a></code> combines the contrasts of factor
 variables into one global test for the factor. In this example
 <code>groupB</code> and <code>groupC</code> become a single
@@ -868,20 +868,20 @@ variables into one global test for the factor. In this example
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">factor_global_res</span><span class="op">)</span></span>
 <span><span class="co">#&gt;       model coefficient        stat ntests       S     p</span></span>
-<span><span class="co">#&gt; 1 compact.2       group Mahalanobis      2 4.38289 0.115</span></span>
-<span><span class="co">#&gt; 2 compact.1           x Mahalanobis      1 0.05283 0.106</span></span>
-<span><span class="co">#&gt; 3  linear.2       group Mahalanobis      2 3.19351 0.205</span></span>
-<span><span class="co">#&gt; 4  linear.1           x Mahalanobis      1 0.04070 0.197</span></span>
-<span><span class="co">#&gt; 5 poly_z1.2       group Mahalanobis      2 4.49149 0.106</span></span>
-<span><span class="co">#&gt; 6 poly_z1.1           x Mahalanobis      1 0.05332 0.102</span></span>
+<span><span class="co">#&gt; 1  linear.1           x Mahalanobis      1 0.05596 0.080</span></span>
+<span><span class="co">#&gt; 2  linear.2       group Mahalanobis      2 8.00911 0.010</span></span>
+<span><span class="co">#&gt; 3 poly_z1.1           x Mahalanobis      1 0.03816 0.244</span></span>
+<span><span class="co">#&gt; 4 poly_z1.2       group Mahalanobis      2 6.31829 0.035</span></span>
+<span><span class="co">#&gt; 5 compact.1           x Mahalanobis      1 0.05690 0.072</span></span>
+<span><span class="co">#&gt; 6 compact.2       group Mahalanobis      2 8.27876 0.008</span></span>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="fu"><a href="https://livioivil.github.io/flipscores/reference/combine_tests.html" class="external-link">combine_tests</a></span><span class="op">(</span></span>
 <span>  <span class="va">factor_global_res</span>,</span>
 <span>  by <span class="op">=</span> <span class="st">"coefficient"</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   model coefficient stat ntests       S     p</span></span>
-<span><span class="co">#&gt; 1 group       group maxT      3 4.49149 0.166</span></span>
-<span><span class="co">#&gt; 2     x           x maxT      3 0.05332 0.147</span></span></code></pre></div>
+<span><span class="co">#&gt;   model coefficient stat ntests      S     p</span></span>
+<span><span class="co">#&gt; 1     x           x maxT      3 0.0569 0.109</span></span>
+<span><span class="co">#&gt; 2 group       group maxT      3 8.2788 0.014</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="variation-of-estimates">Variation of estimates<a class="anchor" aria-label="anchor" href="#variation-of-estimates"></a>

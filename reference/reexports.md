@@ -7,4 +7,4 @@ to see their documentation.
 
   [`combine_contrasts()`](https://livioivil.github.io/flipscores/reference/combine_tests.html),
   [`combine_tests()`](https://livioivil.github.io/flipscores/reference/combine_tests.html),
-  `p.adjust()`
+  [`p.adjust()`](https://livioivil.github.io/flipscores/reference/jfs-methods.html)

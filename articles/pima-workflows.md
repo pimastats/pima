@@ -86,15 +86,15 @@ manual_res <- pima(
 
 summary(manual_res, digits = 3)
 #>          model coefficient   response estimate   score     se     z  pcor     p
-#> 1      compact       npreg diabetes01    0.168 159.150 31.103 5.117 0.226 0.001
-#> 2         full       npreg diabetes01    0.114  64.253 23.866 2.692 0.119 0.014
-#> 3 glucose_only       npreg diabetes01    0.151 152.211 31.762 4.792 0.208 0.001
-#> 4     sqrt_bmi       npreg diabetes01    0.113  64.283 23.988 2.680 0.119 0.014
+#> 1         full       npreg diabetes01    0.114  64.253 23.866 2.692 0.119 0.014
+#> 2      compact       npreg diabetes01    0.168 159.150 31.103 5.117 0.226 0.001
+#> 3     sqrt_bmi       npreg diabetes01    0.113  64.283 23.988 2.680 0.119 0.014
+#> 4 glucose_only       npreg diabetes01    0.151 152.211 31.762 4.792 0.208 0.001
 #>   p.adj   family  link wald.p
-#> 1 0.001 binomial logit  0.000
-#> 2 0.014 binomial logit  0.008
-#> 3 0.001 binomial logit  0.000
-#> 4 0.014 binomial logit  0.008
+#> 1 0.014 binomial logit  0.008
+#> 2 0.001 binomial logit  0.000
+#> 3 0.014 binomial logit  0.008
+#> 4 0.001 binomial logit  0.000
 ```
 
 The main arguments are:
@@ -461,20 +461,20 @@ multi_res <- pima(
 )
 
 head(summary(multi_res, digits = 3))
-#>      model coefficient   response estimate   score     se     z  pcor     p
-#> 1   model1       npreg diabetes01    0.159 209.506 35.961 5.826 0.253 0.001
-#> 2  model10       npreg diabetes01    0.056  42.387 27.485 1.542 0.067 0.149
-#> 3 model100       npreg diabetes01    0.043  50.964 34.045 1.497 0.098 0.146
-#> 4 model101       npreg diabetes01    0.068  73.101 31.958 2.287 0.149 0.041
-#> 5 model102       npreg diabetes01    0.067  72.481 31.978 2.267 0.148 0.041
-#> 6 model103       npreg diabetes01    0.061  69.035 33.177 2.081 0.137 0.052
-#>   p.adj        subset fit_spec    y.fun   family   link wald.p
-#> 1 0.001           all    logit identity binomial  logit  0.000
-#> 2 0.300           all    logit identity binomial  logit  0.124
-#> 3 0.300 high_pressure   probit identity binomial probit  0.144
-#> 4 0.200 high_pressure   probit identity binomial probit  0.031
-#> 5 0.200 high_pressure   probit identity binomial probit  0.033
-#> 6 0.200 high_pressure   probit identity binomial probit  0.046
+#>    model coefficient   response estimate   score     se     z  pcor     p p.adj
+#> 1 model1       npreg diabetes01    0.159 209.506 35.961 5.826 0.253 0.001 0.001
+#> 2 model2       npreg diabetes01    0.151 152.211 31.762 4.792 0.208 0.001 0.001
+#> 3 model3       npreg diabetes01    0.151 151.683 31.840 4.764 0.206 0.001 0.001
+#> 4 model4       npreg diabetes01    0.176 210.308 34.889 6.028 0.265 0.001 0.001
+#> 5 model5       npreg diabetes01    0.168 159.150 31.103 5.117 0.226 0.001 0.001
+#> 6 model6       npreg diabetes01    0.167 158.951 31.156 5.102 0.225 0.001 0.001
+#>   subset fit_spec    y.fun   family  link wald.p
+#> 1    all    logit identity binomial logit      0
+#> 2    all    logit identity binomial logit      0
+#> 3    all    logit identity binomial logit      0
+#> 4    all    logit identity binomial logit      0
+#> 5    all    logit identity binomial logit      0
+#> 6    all    logit identity binomial logit      0
 ```
 
 The metadata from
@@ -721,7 +721,9 @@ spec_curve(
 [`pima()`](https://livioivil.github.io/pima/reference/pima.md) applies
 multiplicity adjustment during the main call when `method = "maxT"` or
 `method = "minP"`. You can also compute raw p-values first with
-`method = "none"` and then call `p.adjust()` later.
+`method = "none"` and then call
+[`p.adjust()`](https://livioivil.github.io/flipscores/reference/jfs-methods.html)
+later.
 
 The next example uses a factor predictor, because it also lets us show
 [`combine_contrasts()`](https://livioivil.github.io/flipscores/reference/combine_tests.html).
@@ -757,24 +759,26 @@ raw_factor_res <- pima(
 
 head(summary(raw_factor_res, digits = 3))
 #>     model coefficient response estimate  score    se      z   pcor     p
-#> 1 compact      groupB        y   -0.676 -4.563 3.207 -1.423 -0.237 0.171
-#> 2 compact      groupC        y    0.916  6.017 3.232  1.862  0.310 0.102
-#> 3 compact           x        y    0.409 12.810 7.039  1.820  0.303 0.072
-#> 4  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171
-#> 5  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106
-#> 6  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080
+#> 1  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080
+#> 2  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171
+#> 3  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106
+#> 4 poly_z1           x        y    0.252  7.308 6.101  1.198  0.205 0.244
+#> 5 poly_z1      groupB        y   -0.653 -4.277 2.929 -1.460 -0.250 0.164
+#> 6 poly_z1      groupC        y    0.559  3.382 2.788  1.213  0.208 0.197
 #>     family     link wald.p
-#> 1 gaussian identity  0.158
-#> 2 gaussian identity  0.062
-#> 3 gaussian identity  0.068
-#> 4 gaussian identity  0.167
-#> 5 gaussian identity  0.066
-#> 6 gaussian identity  0.072
+#> 1 gaussian identity  0.072
+#> 2 gaussian identity  0.167
+#> 3 gaussian identity  0.066
+#> 4 gaussian identity  0.236
+#> 5 gaussian identity  0.147
+#> 6 gaussian identity  0.230
 ```
 
 Because `raw_factor_res` was computed with `method = "none"`, it
-contains raw p-values only. The re-exported `p.adjust()` function adds
-adjusted p-values from the same joint resampling distribution.
+contains raw p-values only. The re-exported
+[`p.adjust()`](https://livioivil.github.io/flipscores/reference/jfs-methods.html)
+function adds adjusted p-values from the same joint resampling
+distribution.
 
 ``` r
 
@@ -790,34 +794,34 @@ minP_factor_res <- p.adjust(
 
 head(summary(maxT_factor_res, digits = 3))
 #>     model coefficient response estimate  score    se      z   pcor     p
-#> 1 compact      groupB        y   -0.676 -4.563 3.207 -1.423 -0.237 0.171
-#> 2 compact      groupC        y    0.916  6.017 3.232  1.862  0.310 0.102
-#> 3 compact           x        y    0.409 12.810 7.039  1.820  0.303 0.072
-#> 4  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171
-#> 5  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106
-#> 6  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080
+#> 1  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080
+#> 2  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171
+#> 3  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106
+#> 4 poly_z1           x        y    0.252  7.308 6.101  1.198  0.205 0.244
+#> 5 poly_z1      groupB        y   -0.653 -4.277 2.929 -1.460 -0.250 0.164
+#> 6 poly_z1      groupC        y    0.559  3.382 2.788  1.213  0.208 0.197
 #>     family     link wald.p p.adj
-#> 1 gaussian identity  0.158   0.3
-#> 2 gaussian identity  0.062   0.4
-#> 3 gaussian identity  0.068   0.3
-#> 4 gaussian identity  0.167   0.4
-#> 5 gaussian identity  0.066   0.4
-#> 6 gaussian identity  0.072   0.4
+#> 1 gaussian identity  0.072   0.3
+#> 2 gaussian identity  0.167   0.4
+#> 3 gaussian identity  0.066   0.3
+#> 4 gaussian identity  0.236   0.4
+#> 5 gaussian identity  0.147   0.4
+#> 6 gaussian identity  0.230   0.4
 head(summary(minP_factor_res, digits = 3))
 #>     model coefficient response estimate  score    se      z   pcor     p
-#> 1 compact      groupB        y   -0.676 -4.563 3.207 -1.423 -0.237 0.171
-#> 2 compact      groupC        y    0.916  6.017 3.232  1.862  0.310 0.102
-#> 3 compact           x        y    0.409 12.810 7.039  1.820  0.303 0.072
-#> 4  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171
-#> 5  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106
-#> 6  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080
+#> 1  linear           x        y    0.410 12.812 7.138  1.795  0.303 0.080
+#> 2  linear      groupB        y   -0.680 -4.454 3.202 -1.391 -0.235 0.171
+#> 3  linear      groupC        y    0.916  6.014 3.278  1.835  0.310 0.106
+#> 4 poly_z1           x        y    0.252  7.308 6.101  1.198  0.205 0.244
+#> 5 poly_z1      groupB        y   -0.653 -4.277 2.929 -1.460 -0.250 0.164
+#> 6 poly_z1      groupC        y    0.559  3.382 2.788  1.213  0.208 0.197
 #>     family     link wald.p p.adj
-#> 1 gaussian identity  0.158   0.4
-#> 2 gaussian identity  0.062   0.5
-#> 3 gaussian identity  0.068   0.4
-#> 4 gaussian identity  0.167   0.5
-#> 5 gaussian identity  0.066   0.5
-#> 6 gaussian identity  0.072   0.5
+#> 1 gaussian identity  0.072   0.4
+#> 2 gaussian identity  0.167   0.5
+#> 3 gaussian identity  0.066   0.4
+#> 4 gaussian identity  0.236   0.5
+#> 5 gaussian identity  0.147   0.5
+#> 6 gaussian identity  0.230   0.5
 ```
 
 [`combine_tests()`](https://livioivil.github.io/flipscores/reference/combine_tests.html)
@@ -837,18 +841,18 @@ summary(combine_tests(
   by = "model"
 ))
 #>     model coefficient stat ntests     S     p
-#> 1 compact        many maxT      3 1.835 0.221
-#> 2  linear        many maxT      3 1.460 0.355
-#> 3 poly_z1        many maxT      3 1.862 0.210
+#> 1  linear        many maxT      3 1.835 0.221
+#> 2 poly_z1        many maxT      3 1.460 0.355
+#> 3 compact        many maxT      3 1.862 0.210
 
 summary(combine_tests(
   maxT_factor_res,
   by = "coefficient"
 ))
 #>    model coefficient stat ntests     S     p
-#> 1 groupB      groupB maxT      3 1.820 0.108
-#> 2 groupC      groupC maxT      3 1.460 0.209
-#> 3      x           x maxT      3 1.862 0.128
+#> 1      x           x maxT      3 1.820 0.108
+#> 2 groupB      groupB maxT      3 1.460 0.209
+#> 3 groupC      groupC maxT      3 1.862 0.128
 ```
 
 You can also define custom groups with `by_list`. The list elements can
@@ -867,8 +871,8 @@ summary(combine_tests(
   by_list = custom_groups
 ))
 #>          model coefficient stat ntests     S     p
-#> 1      focal_x           x maxT      3 1.862 0.128
-#> 2 factor_group        many maxT      6 1.820 0.202
+#> 1      focal_x           x maxT      3 1.820 0.108
+#> 2 factor_group        many maxT      6 1.862 0.199
 ```
 
 [`combine_contrasts()`](https://livioivil.github.io/flipscores/reference/combine_tests.html)
@@ -882,20 +886,20 @@ factor_global_res <- combine_contrasts(maxT_factor_res)
 
 summary(factor_global_res)
 #>       model coefficient        stat ntests       S     p
-#> 1 compact.2       group Mahalanobis      2 4.38289 0.115
-#> 2 compact.1           x Mahalanobis      1 0.05283 0.106
-#> 3  linear.2       group Mahalanobis      2 3.19351 0.205
-#> 4  linear.1           x Mahalanobis      1 0.04070 0.197
-#> 5 poly_z1.2       group Mahalanobis      2 4.49149 0.106
-#> 6 poly_z1.1           x Mahalanobis      1 0.05332 0.102
+#> 1  linear.1           x Mahalanobis      1 0.05596 0.080
+#> 2  linear.2       group Mahalanobis      2 8.00911 0.010
+#> 3 poly_z1.1           x Mahalanobis      1 0.03816 0.244
+#> 4 poly_z1.2       group Mahalanobis      2 6.31829 0.035
+#> 5 compact.1           x Mahalanobis      1 0.05690 0.072
+#> 6 compact.2       group Mahalanobis      2 8.27876 0.008
 
 summary(combine_tests(
   factor_global_res,
   by = "coefficient"
 ))
-#>   model coefficient stat ntests       S     p
-#> 1 group       group maxT      3 4.49149 0.166
-#> 2     x           x maxT      3 0.05332 0.147
+#>   model coefficient stat ntests      S     p
+#> 1     x           x maxT      3 0.0569 0.109
+#> 2 group       group maxT      3 8.2788 0.014
 ```
 
 ## Variation of estimates

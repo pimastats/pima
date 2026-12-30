@@ -139,7 +139,7 @@ create_fit(stats::lm)
 #>         z$qr <- NULL
 #>     z
 #> }
-#> <bytecode: 0x5aa4d088e7b0>
+#> <bytecode: 0x557c0da4e2b8>
 #> <environment: namespace:stats>
 #> 
 #> $adapter
@@ -235,7 +235,7 @@ create_fit(
 #>         contrasts = attr(X, "contrasts"), xlevels = .getXlevels(mt, 
 #>             mf))), class = c(fit$class, c("glm", "lm")))
 #> }
-#> <bytecode: 0x5aa4d1089770>
+#> <bytecode: 0x557c0d0dea18>
 #> <environment: namespace:stats>
 #> 
 #> $adapter
@@ -273,7 +273,7 @@ create_fit(
 #>     do.call(stats::lm, c(list(formula = formula, data = data), 
 #>         args))
 #> }
-#> <environment: 0x5aa4d11fa9a8>
+#> <environment: 0x557c0d180db8>
 #> 
 #> $args
 #> $args$singular.ok
