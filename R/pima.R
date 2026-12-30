@@ -278,7 +278,10 @@ pima.default <- function(mods, tested_coeffs = NULL,
   out <- out[names(out) != "call"]
 
   if (method != "none") {
-    out <- flipscores::p.adjust(object = out, tail = tail, method = method)
+    # flipscores::p.adjust() is an S3 generic: it needs the class of `out`,
+    # dropped by the subsetting above
+    class(out) <- cls
+    out <- unclass(flipscores::p.adjust(out, tail = tail, method = method))
   }
 
   list(
@@ -307,6 +310,9 @@ pima.default <- function(mods, tested_coeffs = NULL,
   out$extra <- info$extra
   out$engine <- engine
 
+  # merge() sorts the rows: keep the original order, the one of Tspace
+  out$summary_table$.row <- seq_len(nrow(out$summary_table))
+
   # add extra to summary table
   out$summary_table <- merge(out$summary_table, info$extra, by = "model")
 
@@ -315,6 +321,10 @@ pima.default <- function(mods, tested_coeffs = NULL,
   out$summary_table <- merge(out$summary_table,
                              wald[, c("model", "coefficient", "wald.p")],
                              by = c("model", "coefficient"))
+
+  out$summary_table <- out$summary_table[order(out$summary_table$.row), ]
+  out$summary_table$.row <- NULL
+  rownames(out$summary_table) <- NULL
 
   class(out) <- unique(c("pima", fit$class))
   out
