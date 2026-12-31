@@ -20,16 +20,21 @@ June and 30 December 2026, please update it.
     called on the output of
     [`pima()`](https://livioivil.github.io/pima/reference/pima.md), and
     [`combine_tests()`](https://livioivil.github.io/flipscores/reference/combine_tests.html)
-    with the `by` argument.
+    with the `by` argument. `global_tests()`, which
+    [`combine_tests()`](https://livioivil.github.io/flipscores/reference/combine_tests.html)
+    replaced on 30 July 2026, was affected in the same way.
   - Not affected: the estimates, the raw p-values and the adjusted
     p-values computed inside
     [`pima()`](https://livioivil.github.io/pima/reference/pima.md), and
     [`combine_tests()`](https://livioivil.github.io/flipscores/reference/combine_tests.html)
-    without `by`.
+    or `global_tests()` without `by`.
   - What to do: if you used one of the affected calls, update pima and
     run the analysis again.
   - The bug was introduced on 2 June 2026 for the order of the models,
-    and on 9 November 2026 for the order of the coefficients.
+    and on 9 November 2026 for the order of the coefficients. Between
+    these two dates, `by = "coefficient"` was correct if the same
+    coefficients were tested in all the models, but could be wrong if
+    the tested coefficients differed between models.
 - **[`pima()`](https://livioivil.github.io/pima/reference/pima.md)
   stopped with an error with `method = "maxT"` (the default) or
   `method = "minP"`** when used with the GitHub version of flipscores
